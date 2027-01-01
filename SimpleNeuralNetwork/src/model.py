@@ -1,4 +1,4 @@
-utf-8import torch
+import torch
 import torch.nn as nn
 class SimpleNN(nn.Module):
     def __init__(self, input_dim, hidden_layers, output_dim, dropout_rate=0.3):

@@ -1,4 +1,4 @@
-utf-8import os
+import os
 import json
 import re
 from bs4 import BeautifulSoup

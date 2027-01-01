@@ -1,4 +1,4 @@
-utf-8import json
+import json
 import re
 import os
 INPUT_FILE = "../Data/combined/master_eva_dataset.jsonl"

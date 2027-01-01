@@ -1,4 +1,4 @@
-utf-8import os
+import os
 import json
 PROCESSED_DIR = "../Data/temp_processed"
 COMBINED_DIR = "../Data/combined"
