@@ -6,40 +6,40 @@ from urllib.parse import urljoin
 BASE_ALSJ_URL = "https://history.nasa.gov/alsj/"
 WAYBACK_PREFIX = "https://web.archive.org/web/20230601000000/" 
 MISSIONS = {
-    : {
-        : "a11/a11.html",
-        : "Apollo",
-        : "Surface"
+    "Apollo11": {
+        "index_url": "a11/a11.html",
+        "program": "Apollo",
+        "type": "Surface"
     },
-    : {
-        : "a12/a12.html", 
-        : "Apollo",
-        : "Surface"
+    "Apollo12": {
+        "index_url": "a12/a12.html", 
+        "program": "Apollo",
+        "type": "Surface"
     },
-    : {
-        : "a13/a13.html", 
-        : "Apollo",
-        : "Flight" 
+    "Apollo13": {
+        "index_url": "a13/a13.html", 
+        "program": "Apollo",
+        "type": "Flight" 
     },
-    : {
-        : "a14/a14.html",
-        : "Apollo",
-        : "Surface"
+    "Apollo14": {
+        "index_url": "a14/a14.html",
+        "program": "Apollo",
+        "type": "Surface"
     },
-    : {
-        : "a15/a15.html",
-        : "Apollo",
-        : "Surface"
+    "Apollo15": {
+        "index_url": "a15/a15.html",
+        "program": "Apollo",
+        "type": "Surface"
     },
-    : {
-        : "a16/a16.html",
-        : "Apollo",
-        : "Surface"
+    "Apollo16": {
+        "index_url": "a16/a16.html",
+        "program": "Apollo",
+        "type": "Surface"
     },
-    : {
-        : "a17/a17.html",
-        : "Apollo",
-        : "Surface"
+    "Apollo17": {
+        "index_url": "a17/a17.html",
+        "program": "Apollo",
+        "type": "Surface"
     },
 }
 OUTPUT_DIR = "../Data/temp_raw"
@@ -49,7 +49,7 @@ def fetch_content(url, use_wayback=True):
         target_url = WAYBACK_PREFIX + url
     print(f"Fetching: {target_url}")
     headers = {
-        : "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
     }
     try:
         response = requests.get(target_url, headers=headers, timeout=30)

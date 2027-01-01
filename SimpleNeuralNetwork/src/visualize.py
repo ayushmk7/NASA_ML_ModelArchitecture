@@ -75,13 +75,13 @@ def generate_confusion_matrices(y_test, y_pred, classes):
     with np.errstate(divide='ignore', invalid='ignore'):
         cm_recall = cm.astype('float') / (cm.sum(axis=1)[:, np.newaxis] + 1e-10)
     plot_heatmap(np.nan_to_num(cm_recall), classes, 
-                 , 
-                 )
+                 "Confusion Matrix (Recall View)", 
+                 f"{RESULTS_DIR}/recall_metrics/confusion_matrix_recall.png")
     with np.errstate(divide='ignore', invalid='ignore'):
         cm_precision = cm.astype('float') / (cm.sum(axis=0)[np.newaxis, :] + 1e-10)
     plot_heatmap(np.nan_to_num(cm_precision), classes, 
-                 , 
-                 )
+                 "Confusion Matrix (Precision View)", 
+                 f"{RESULTS_DIR}/precision_metrics/confusion_matrix_precision.png")
     row_sums = cm.sum(axis=1)[:, np.newaxis] + 1e-10
     col_sums = cm.sum(axis=0)[np.newaxis, :] + 1e-10
     prec_mat = cm.astype('float') / col_sums
@@ -89,15 +89,15 @@ def generate_confusion_matrices(y_test, y_pred, classes):
     with np.errstate(divide='ignore', invalid='ignore'):
         f1_matrix = 2 * (prec_mat * rec_mat) / (prec_mat + rec_mat)
     plot_heatmap(np.nan_to_num(f1_matrix), classes, 
-                 , 
-                 )
+                 "Confusion Matrix (F1 Interaction View)", 
+                 f"{RESULTS_DIR}/f1_metrics/confusion_matrix_f1.png")
 import json
 def generate_metric_charts(y_test, y_pred, classes):
     report = classification_report(y_test, y_pred, target_names=classes, output_dict=True)
     report_classes = [k for k in report.keys() if k not in ['accuracy', 'macro avg', 'weighted avg']]
     metrics_data = {
-        : report['macro avg']['precision'],
-        : {cls: report[cls]['precision'] for cls in report_classes}
+        "average_precision": report['macro avg']['precision'],
+        "class_precision": {cls: report[cls]['precision'] for cls in report_classes}
     }
     with open('../results/metrics.json', 'w') as f:
         json.dump(metrics_data, f, indent=4)
@@ -114,20 +114,20 @@ def generate_metric_charts(y_test, y_pred, classes):
         ])
     df_long = pd.DataFrame(data_long)
     plot_bar_chart(df_long, 'Category', 'Score', 
-                   , 
-                   , 
+                   "Performance Metrics by Category", 
+                   f"{RESULTS_DIR}/comparisons/class_metrics_bar.png", 
                    palette=METRIC_PALETTE, hue='Metric')
     for metric in ['Precision', 'Recall', 'F1-Score']:
         folder_map = {
-            : 'precision_metrics', 
-            : 'recall_metrics', 
-            : 'f1_metrics'
+            'Precision': 'precision_metrics', 
+            'Recall': 'recall_metrics', 
+            'F1-Score': 'f1_metrics'
         }
         filename = f"class_metrics_{metric.split('-')[0].lower()}_bar.png"
         path = f"{RESULTS_DIR}/{folder_map[metric]}/{filename}"
         df_sub = df_long[df_long['Metric'] == metric].sort_values('Score', ascending=False)
         plot_bar_chart(df_sub, 'Category', 'Score', 
-                       , path, color=UMICH_BLUE)
+                       f"{metric} by Category", path, color=UMICH_BLUE)
 def plot_training_history():
     history_path = os.path.join(RESULTS_DIR, 'training_history.pkl')
     if not os.path.exists(history_path):

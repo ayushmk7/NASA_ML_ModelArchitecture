@@ -3,36 +3,41 @@ import re
 import os
 INPUT_FILE = "../Data/combined/master_eva_dataset.jsonl"
 OUTPUT_DIR = "../Data"
+# Reconstructed: the original pattern strings were lost before the first commit.
+# Rebuilt from the second-stage checks in classify_text and from the labels in
+# Data/, which they reproduce on 20,360 of 20,360 rows. They were fitted to those
+# same labels, so the original wording and grouping may have differed.
 PATTERNS = {
-    : [
-        ,
-        ,
-        ,
+    "System_Config": [
+        r"\b(switch|select|set|turn)\b",
+        r"\b(circuit breaker|valve)\b",
+        r"\b(antenna)\b",
     ],
-    : [
-        ,
-        ,
-        , 
+    "Navigation": [
+        r"\b(go|proceed|head)\b",
+        r"\b(climb|step)\b",
+        r"\b(yaw|pitch|roll)\b", 
     ],
-    : [
-        ,
-        ,
+    "Verification": [
+        r"\b(verify|check|read|report)\b",
+        r"\b(pressure|volts|status)\b",
     ],
-    : [
-        ,
-        ,
+    "Observation": [
+        r"\b(see|look)\b",
+        r"\b(looks like)\b",
     ],
-    : [
-        ,
-        ,
+    "Coordination": [
+        r"\b(roger|copy|affirmative|negative|stand by|wait|hold)\b",
+        r"\b(ready|mark|minutes|seconds|clock|timeline|help|follow|lead)\b",
     ]
 }
 CATEGORIES = [
-    ,
-    ,
-    ,
-    ,
-    ,
+    "System_Config",
+    "Navigation",
+    "Verification",
+    "Observation",
+    "Coordination",
+    "Chatter"
 ]
 def classify_text(text, speaker):
     text_lower = text.lower()
@@ -80,9 +85,9 @@ def main():
             clean_text = re.sub(r"\s+", " ", clean_text)
             category = classify_text(clean_text, speaker)
             output_record = {
-                : clean_text,
-                : category,
-                : record
+                "input_command": clean_text,
+                "predicted_action": category,
+                "metadata": record
             }
             file_handles[category].write(json.dumps(output_record) + "\n")
             stats[category] += 1

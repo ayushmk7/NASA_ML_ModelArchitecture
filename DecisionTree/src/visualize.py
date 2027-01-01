@@ -67,13 +67,13 @@ def generate_confusion_matrices(y_test, y_pred, classes):
     with np.errstate(divide='ignore', invalid='ignore'):
         cm_recall = cm.astype('float') / (cm.sum(axis=1)[:, np.newaxis] + 1e-10)
     plot_heatmap(np.nan_to_num(cm_recall), classes, 
-                 , 
-                 )
+                 "Confusion Matrix (Recall View)", 
+                 "../results/recall_metrics/confusion_matrix_recall_michigan.png")
     with np.errstate(divide='ignore', invalid='ignore'):
         cm_precision = cm.astype('float') / (cm.sum(axis=0)[np.newaxis, :] + 1e-10)
     plot_heatmap(np.nan_to_num(cm_precision), classes, 
-                 , 
-                 )
+                 "Confusion Matrix (Precision View)", 
+                 "../results/precision_metrics/confusion_matrix_precision_michigan.png")
     row_sums = cm.sum(axis=1)[:, np.newaxis] + 1e-10
     col_sums = cm.sum(axis=0)[np.newaxis, :] + 1e-10
     prec_mat = cm.astype('float') / col_sums
@@ -81,15 +81,15 @@ def generate_confusion_matrices(y_test, y_pred, classes):
     with np.errstate(divide='ignore', invalid='ignore'):
         f1_matrix = 2 * (prec_mat * rec_mat) / (prec_mat + rec_mat)
     plot_heatmap(np.nan_to_num(f1_matrix), classes, 
-                 , 
-                 )
+                 "Confusion Matrix (F1 Interaction View)", 
+                 "../results/f1_metrics/confusion_matrix_f1_michigan.png")
 import json
 def generate_metric_charts(y_test, y_pred):
     report = classification_report(y_test, y_pred, output_dict=True)
     classes = [k for k in report.keys() if k not in ['accuracy', 'macro avg', 'weighted avg']]
     metrics_data = {
-        : report['macro avg']['precision'],
-        : {cls: report[cls]['precision'] for cls in classes}
+        "average_precision": report['macro avg']['precision'],
+        "class_precision": {cls: report[cls]['precision'] for cls in classes}
     }
     with open('../results/metrics.json', 'w') as f:
         json.dump(metrics_data, f, indent=4)
@@ -109,20 +109,20 @@ def generate_metric_charts(y_test, y_pred):
     df_wide = pd.DataFrame(data_wide).set_index('Category')
     df_long = pd.DataFrame(data_long)
     plot_bar_chart(df_long, 'Category', 'Score', 
-                   , 
-                   , 
+                   "Performance Metrics by Category", 
+                   "../results/comparisons/class_metrics_bar.png", 
                    palette=METRIC_PALETTE, hue='Metric')
     for metric in ['Precision', 'Recall', 'F1-Score']:
         folder_map = {
-            : 'precision_metrics', 
-            : 'recall_metrics', 
-            : 'f1_metrics'
+            'Precision': 'precision_metrics', 
+            'Recall': 'recall_metrics', 
+            'F1-Score': 'f1_metrics'
         }
         filename = f"class_metrics_{metric.split('-')[0].lower()}_bar.png"
         path = f"../results/{folder_map[metric]}/{filename}"
         df_sub = df_long[df_long['Metric'] == metric].sort_values('Score', ascending=False)
         plot_bar_chart(df_sub, 'Category', 'Score', 
-                       , path, color=UMICH_BLUE)
+                       f"{metric} by Category", path, color=UMICH_BLUE)
     plt.figure(figsize=(8, 6))
     sns.set_theme(style="white")
     cmap = LinearSegmentedColormap.from_list("MichiganBlueGrad", ["white", UMICH_BLUE])
@@ -144,8 +144,8 @@ def generate_tuning_charts():
     df_melted = df.melt(id_vars=['Label'], value_vars=['Accuracy', 'F1_Macro'], 
                         var_name='Metric', value_name='Score')
     plot_bar_chart(df_melted, 'Label', 'Score', 
-                   , 
-                   , 
+                   "Hyperparameter Tuning Results", 
+                   "../results/tuning/tuning_comparison.png", 
                    palette="viridis", hue='Metric') 
     depth_data = df[df['Label'].isin(['Shallow (Depth 20)', 'Medium Depth (50)', 'Baseline'])]
     plt.figure(figsize=(8, 5))
@@ -168,8 +168,8 @@ def generate_final_comparison():
     ]
     df = pd.DataFrame(data)
     plot_bar_chart(df, 'Metric', 'Score', 
-                   , 
-                   , 
+                   "Final Model Comparison: Baseline vs Enhanced", 
+                   "../results/comparisons/final_model_comparison.png", 
                    palette="Paired", hue='Model')
 if __name__ == "__main__":
     try:

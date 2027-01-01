@@ -41,8 +41,8 @@ def tune_hyperparameters():
         print(f"{params['n_estimators']:<10} {str(params['max_depth']):<10} {str(params['class_weight']):<12} | {acc:.4f}   {f1:.4f}")
         results.append({
             **params,
-            : acc,
-            : f1
+            'Accuracy': acc,
+            'F1_Macro': f1
         })
     return results
 if __name__ == "__main__":

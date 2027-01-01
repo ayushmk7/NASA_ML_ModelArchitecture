@@ -40,11 +40,11 @@ def parse_transcript_file(filepath, mission_name):
             text = re.sub(r"\[.*?\]", "", text).strip()
             if text:
                 extracted_data.append({
-                    : mission_name,
-                    : timestamp_text,
-                    : speaker,
-                    : text,
-                    : filename
+                    "mission": mission_name,
+                    "timestamp": timestamp_text,
+                    "speaker": speaker,
+                    "text": text,
+                    "source_file": filename
                 })
     return extracted_data
 def stitch_segments(data):

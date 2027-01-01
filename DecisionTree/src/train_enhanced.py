@@ -6,7 +6,6 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import classification_report, accuracy_score
 from data_loader import load_data
-from visualize import plot_confusion_matrix
 def train_enhanced_model():
     print("Loading data...")
     df = load_data()
@@ -40,8 +39,6 @@ def train_enhanced_model():
     print(f"\nNew Accuracy: {acc:.4f}")
     print("\nClassification Report:")
     print(classification_report(y_test, y_pred))
-    os.makedirs('../results', exist_ok=True)
-    plot_confusion_matrix(y_test, y_pred, model.classes_, output_path='../results/confusion_matrix_enhanced.png')
     os.makedirs('../models', exist_ok=True)
     joblib.dump(model, '../models/rf_model_enhanced.pkl')
     joblib.dump(vectorizer, '../models/tfidf_vectorizer_enhanced.pkl')
