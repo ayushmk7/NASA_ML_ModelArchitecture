@@ -40,10 +40,12 @@ Random forest, re-run before and after the fix in the same environment (seed 42)
 | Model | Split | Test rows | Accuracy | Macro F1 |
 | --- | --- | --- | --- | --- |
 | Baseline | original | 4,040 | 85.9% | 79.8% |
-| Baseline | de-duplicated | 3,264 | 89.2% | 80.5% |
+| Baseline | de-duplicated | 3,264 | 89.2% | 80.4% |
 | Enhanced | original | 4,040 | 83.6% | 74.4% |
 | Enhanced | de-duplicated | 3,264 | 83.6% | 74.5% |
+| Baseline without class weights (best in tuning) | original | 4,040 | 93.1% | 84.0% |
+| Baseline without class weights (best in tuning) | de-duplicated | 3,264 | 91.9% | 82.3% |
 
-The two splits have different test sets, so these rows are not a like-for-like measure of the leak. Over ten other split seeds, mean macro F1 was 79.6% before and 79.5% after for the baseline, and 73.9% both times for the enhanced model.
+The two splits have different test sets, so these rows are not a like-for-like measure of the leak. Over ten other split seeds, mean macro F1 was 79.6% before and 79.5% after for the baseline, 73.9% both times for the enhanced model, and 83.9% before and 82.0% after for the baseline without class weights.
 
 The published DistilBERT score (97.9% macro F1, 99.1% accuracy) predates the de-duplication fix. The neural network's saved results do too. Neither model has been retrained since, and the DistilBERT run also picked its best epoch on the test set, so treat its score as optimistic. Everything under results/ and Transformer/NewResults/ comes from the original split, as do the tuning and comparison figures hard-coded in the visualize.py scripts. Retrain a model before running its visualize script, because the test split has changed.
